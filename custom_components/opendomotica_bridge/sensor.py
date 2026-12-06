@@ -133,6 +133,13 @@ class OpenDomoticaSensor(OpenDomoticaBridgeEntity, SensorEntity):
         self._attr_state_class = _resolve_state_class(self.device, expected_attribute)
 
     @property
+    def extra_state_attributes(self) -> dict[str, str] | None:
+        if self._attr_device_class != SensorDeviceClass.TEMPERATURE:
+            return None
+        last_seen = self.coordinator.last_seen.get(self._device_id)
+        return {"last_seen": last_seen} if last_seen is not None else None
+
+    @property
     def native_value(self):
         if self._extra_attribute is not None:
             attributes = self.device.get("attributes")

@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.4.0]
+
+### Added
+
+- Added a `last_seen` attribute to temperature sensors, updated when the device is present in a successful poll.
+
 ## [0.3.1]
 
 ### Fixed

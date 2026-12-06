@@ -203,6 +203,10 @@ viene sovrascritta ai riavvii successivi.
 
 L'intervallo di aggiornamento (polling) è configurabile dalle opzioni
 dell'integrazione dopo l'installazione (default: 30 secondi).
+I sensori di temperatura espongono l'attributo `last_seen`: la data e ora UTC
+dell'ultimo polling riuscito in cui il dispositivo era presente. Gli aggiornamenti
+push non lo modificano; indica quando il server è stato interrogato, non quando
+il sensore ha effettuato una nuova misurazione.
 
 ## Licenza
 

@@ -7,6 +7,7 @@ from typing import Any
 
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.util import dt as dt_util
 
 from .api import OpenDomoticaApiClient, OpenDomoticaApiError
 from .const import ATTR_PORT_STATUS, DEVICE_EXTRA_ATTRIBUTE, DEVICE_STATUS_ATTRIBUTE, DOMAIN
@@ -43,6 +44,7 @@ class OpenDomoticaDataUpdateCoordinator(DataUpdateCoordinator[dict[str, dict[str
         )
         self.client = client
         self.climate_zones: dict[str, dict[str, Any]] = {}
+        self.last_seen: dict[str, str] = {}
         self._consecutive_poll_failures = 0
 
     async def _async_update_data(self) -> dict[str, dict[str, Any]]:
@@ -63,6 +65,7 @@ class OpenDomoticaDataUpdateCoordinator(DataUpdateCoordinator[dict[str, dict[str
             )
             raise UpdateFailed(str(err)) from err
 
+        last_seen = dt_util.utcnow().isoformat()
         self._consecutive_poll_failures = 0
         try:
             climate_zones = await self.client.async_get_climate_zones()
@@ -89,6 +92,7 @@ class OpenDomoticaDataUpdateCoordinator(DataUpdateCoordinator[dict[str, dict[str
             if expected_attribute == ATTR_PORT_STATUS:
                 status_value = _normalize_port_status(device, status_value)
             result[device["device_id"]] = {**device, "status_value": status_value}
+        self.last_seen.update(dict.fromkeys(result, last_seen))
         return result
 
     def async_handle_push_update(self, device_id: str, attribute: str, value: Any) -> None:
