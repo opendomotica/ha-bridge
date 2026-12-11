@@ -46,7 +46,7 @@ async def async_setup_entry(
 class OpenDomoticaClimate(CoordinatorEntity[OpenDomoticaDataUpdateCoordinator], ClimateEntity):
     """Representation of a server-managed heating zone."""
 
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_supported_features = (
         ClimateEntityFeature.TARGET_TEMPERATURE
         | ClimateEntityFeature.TURN_ON
@@ -118,7 +118,7 @@ class OpenDomoticaClimate(CoordinatorEntity[OpenDomoticaDataUpdateCoordinator], 
         return HVACAction.HEATING if heating is True else HVACAction.IDLE
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         """Return the current temperature reported by the zone sensor."""
         for association in self.zone.get("devices", []):
             if str(association.get("type")) != "0":
@@ -129,7 +129,7 @@ class OpenDomoticaClimate(CoordinatorEntity[OpenDomoticaDataUpdateCoordinator], 
         return self._temperature_value(self.zone.get("temperature"))
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         """Return the active threshold or an editable value when heating is off."""
         attributes = self.zone.get("attributes")
         value = self._temperature_value(
@@ -138,7 +138,7 @@ class OpenDomoticaClimate(CoordinatorEntity[OpenDomoticaDataUpdateCoordinator], 
         if value is not None and value > 0:
             return value
 
-        current_temperature = self.current_temperature
+        current_temperature = self.native_current_temperature
         fallback = (
             current_temperature if current_temperature is not None else _DEFAULT_TARGET_TEMPERATURE
         )

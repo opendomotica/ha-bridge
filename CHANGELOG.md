@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.5.0]
+
+### Fixed
+
+- Updated climate temperature properties to avoid Home Assistant deprecation warnings.
+
 ## [0.4.0]
 
 ### Added

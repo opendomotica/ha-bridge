@@ -152,14 +152,14 @@ class OpenDomoticaApiClient:
                     return await response.json()
                 return await response.text()
         except aiohttp.ClientError as err:
-            _LOGGER.error("Error calling %s %s: %s", method, url, err)
+            _LOGGER.exception("Error calling %s %s: %s", method, url, err)
             raise OpenDomoticaApiError(f"Error communicating with {url}: {err}") from err
         except TimeoutError as err:
-            _LOGGER.error("Timeout calling %s %s after %ss", method, url, API_TIMEOUT)
+            _LOGGER.exception("Timeout calling %s %s after %ss", method, url, API_TIMEOUT)
             raise OpenDomoticaApiError(f"Timeout communicating with {url}") from err
         except ValueError as err:
             # response.json() raises this (json.JSONDecodeError) on a malformed body.
-            _LOGGER.error("Invalid response body from %s %s: %s", method, url, err)
+            _LOGGER.exception("Invalid response body from %s %s: %s", method, url, err)
             raise OpenDomoticaApiError(f"Invalid response body from {url}: {err}") from err
         except OpenDomoticaApiError:
             raise

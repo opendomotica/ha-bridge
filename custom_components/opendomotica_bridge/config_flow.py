@@ -54,7 +54,7 @@ class OpenDomoticaBridgeConfigFlow(ConfigFlow, domain=DOMAIN):
             try:
                 await client.async_get_devices()
             except OpenDomoticaApiError as err:
-                _LOGGER.error(
+                _LOGGER.exception(
                     "Unable to connect to OpenDomotica server at %s: %s", user_input[CONF_HOST], err
                 )
                 errors["base"] = "cannot_connect"
